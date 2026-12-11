@@ -11,9 +11,14 @@ LINE = "The thermostat now charges me rent, the fridge judges my midnight snacks
 MAX_CHARS = 240
 
 
+def normalize_whitespace(text: str) -> str:
+    """Collapse internal runs of whitespace to single spaces."""
+    return " ".join(text.split())
+
+
 def validate_line(line: str) -> str:
     """Strip and validate the entry line against the bounty limit."""
-    text = line.strip()
+    text = normalize_whitespace(line)
     if not text:
         raise ValueError("entry line must not be empty")
     if len(text) > MAX_CHARS:
